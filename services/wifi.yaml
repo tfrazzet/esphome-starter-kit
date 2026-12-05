@@ -1,0 +1,15 @@
+wifi:
+  id: wifi_connection
+  ssid: ${wifi_ssid}
+  password: !secret wifi_password
+  manual_ip:
+    static_ip: ${wifi_static_ip}
+    gateway: ${network_gateway}
+    subnet: ${network_subnet}
+    dns1: ${network_dns1}
+    dns2: ${network_dns2}
+  ap:
+    ssid: ${ap_ssid}
+    password: !secret wifi_ap_password
+
+captive_portal:

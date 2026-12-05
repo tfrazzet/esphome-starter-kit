@@ -1,0 +1,23 @@
+interval:
+  - interval: 10s
+    then:
+      - logger.log:
+          tag: "DateTime"
+          level: INFO
+          format: "Last sync time: %s, Last sync date: %s"
+          args: [id(clock_current_time).state.c_str(), id(clock_current_date).state.c_str()]
+      - logger.log:
+          tag: "DHT11"
+          level: INFO
+          format: "Temp: %.1f, Hum: %.1f%%"
+          args: [id(dht11_temperature).state, id(dht11_humidity).state]
+      - logger.log:
+          tag: "Weather"
+          level: INFO # Set the log level to INFO
+          format: "External Temperature: %.2f°C, Perceived Temperature: %.2f°C, External Humidity: %.0f%%, Condition: %s" # Log message format
+          args: [
+              id(openweathermap_temperature).state,
+              id(openweathermap_feels_like).state,
+              id(openweathermap_humidity).state,
+              id(openweathermap_condition_text).state.c_str(),
+            ] # Arguments to be included in the log message

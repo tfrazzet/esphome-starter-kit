@@ -1,0 +1,138 @@
+font:
+  - file: "../../fonts/materialdesignicons-webfont.ttf"
+    id: mdi_weather_icons_font_12
+    size: 12
+    glyphs:
+      - "\U000F0590" # mdi-weather-cloudy               Group: Clouds
+      - "\U000F0591" # mdi-weather-fog                  Group:  Fog
+      - "\U000F0F30" # mdi-weather-hazy                 Group: Atmosphere
+      - "\U000F067E" # mdi-weather-lightning-rainy      Group: Tunderstorm
+      - "\U000F0594" # mdi-weather-night                Group: Sun
+      - "\U000F0F33" # mdi-weather-partly-rainy         Group: Drizzle
+      - "\U000F0597" # mdi-weather-rainy                Group: Rain
+      - "\U000F0598" # mdi-weather-snowy                Group: Snow
+      - "\U000F0599" # mdi-weather-sunny                Group: Sun
+      - "\U000F059B" # mdi-weather-sunset-down          Group: Rain
+
+  - file: "../../fonts/materialdesignicons-webfont.ttf"
+    id: mdi_weather_icons_font_14
+    size: 14
+    glyphs:
+      - "\U000F0590" # mdi-weather-cloudy               Group: Clouds
+      - "\U000F0591" # mdi-weather-fog                  Group:  Fog
+      - "\U000F0F30" # mdi-weather-hazy                 Group: Atmosphere
+      - "\U000F067E" # mdi-weather-lightning-rainy      Group: Tunderstorm
+      - "\U000F0594" # mdi-weather-night                Group: Sun
+      - "\U000F0F33" # mdi-weather-partly-rainy         Group: Drizzle
+      - "\U000F0597" # mdi-weather-rainy                Group: Rain
+      - "\U000F0598" # mdi-weather-snowy                Group: Snow
+      - "\U000F0599" # mdi-weather-sunny                Group: Sun
+      - "\U000F059B" # mdi-weather-sunset-down          Group: Rain
+
+  - file: "../../fonts/materialdesignicons-webfont.ttf"
+    id: mdi_weather_icons_font_16
+    size: 16
+    glyphs:
+      - "\U000F0590" # mdi-weather-cloudy               Group: Clouds
+      - "\U000F0591" # mdi-weather-fog                  Group:  Fog
+      - "\U000F0F30" # mdi-weather-hazy                 Group: Atmosphere
+      - "\U000F067E" # mdi-weather-lightning-rainy      Group: Tunderstorm
+      - "\U000F0594" # mdi-weather-night                Group: Sun
+      - "\U000F0F33" # mdi-weather-partly-rainy         Group: Drizzle
+      - "\U000F0597" # mdi-weather-rainy                Group: Rain
+      - "\U000F0598" # mdi-weather-snowy                Group: Snow
+      - "\U000F0599" # mdi-weather-sunny                Group: Sun
+      - "\U000F059B" # mdi-weather-sunset-down          Group: Rain
+
+  - file: "../../fonts/materialdesignicons-webfont.ttf"
+    id: mdi_weather_icons_font_18
+    size: 18
+    glyphs:
+      - "\U000F0590" # mdi-weather-cloudy               Group: Clouds
+      - "\U000F0591" # mdi-weather-fog                  Group:  Fog
+      - "\U000F0F30" # mdi-weather-hazy                 Group: Atmosphere
+      - "\U000F067E" # mdi-weather-lightning-rainy      Group: Tunderstorm
+      - "\U000F0594" # mdi-weather-night                Group: Sun
+      - "\U000F0F33" # mdi-weather-partly-rainy         Group: Drizzle
+      - "\U000F0597" # mdi-weather-rainy                Group: Rain
+      - "\U000F0598" # mdi-weather-snowy                Group: Snow
+      - "\U000F0599" # mdi-weather-sunny                Group: Sun
+      - "\U000F059B" # mdi-weather-sunset-down          Group: Rain
+
+  - file: "../../fonts/materialdesignicons-webfont.ttf"
+    id: mdi_weather_icons_font_22
+    size: 22
+    glyphs:
+      - "\U000F0590" # mdi-weather-cloudy               Group: Clouds
+      - "\U000F0591" # mdi-weather-fog                  Group:  Fog
+      - "\U000F0F30" # mdi-weather-hazy                 Group: Atmosphere
+      - "\U000F067E" # mdi-weather-lightning-rainy      Group: Tunderstorm
+      - "\U000F0594" # mdi-weather-night                Group: Sun
+      - "\U000F0F33" # mdi-weather-partly-rainy         Group: Drizzle
+      - "\U000F0597" # mdi-weather-rainy                Group: Rain
+      - "\U000F0598" # mdi-weather-snowy                Group: Snow
+      - "\U000F0599" # mdi-weather-sunny                Group: Sun
+      - "\U000F059B" # mdi-weather-sunset-down          Group: Rain
+
+  - file: "../../fonts/materialdesignicons-webfont.ttf"
+    id: mdi_weather_icons_font_24
+    size: 24
+    glyphs:
+      - "\U000F0590" # mdi-weather-cloudy               Group: Clouds
+      - "\U000F0591" # mdi-weather-fog                  Group:  Fog
+      - "\U000F0F30" # mdi-weather-hazy                 Group: Atmosphere
+      - "\U000F067E" # mdi-weather-lightning-rainy      Group: Tunderstorm
+      - "\U000F0594" # mdi-weather-night                Group: Sun
+      - "\U000F0F33" # mdi-weather-partly-rainy         Group: Drizzle
+      - "\U000F0597" # mdi-weather-rainy                Group: Rain
+      - "\U000F0598" # mdi-weather-snowy                Group: Snow
+      - "\U000F0599" # mdi-weather-sunny                Group: Sun
+      - "\U000F059B" # mdi-weather-sunset-down          Group: Rain
+
+  - file: "../../fonts/materialdesignicons-webfont.ttf"
+    id: mdi_weather_icons_font_32
+    size: 32
+    glyphs:
+      - "\U000F0590" # mdi-weather-cloudy               Group: Clouds
+      - "\U000F0591" # mdi-weather-fog                  Group:  Fog
+      - "\U000F0F30" # mdi-weather-hazy                 Group: Atmosphere
+      - "\U000F067E" # mdi-weather-lightning-rainy      Group: Tunderstorm
+      - "\U000F0594" # mdi-weather-night                Group: Sun
+      - "\U000F0F33" # mdi-weather-partly-rainy         Group: Drizzle
+      - "\U000F0597" # mdi-weather-rainy                Group: Rain
+      - "\U000F0598" # mdi-weather-snowy                Group: Snow
+      - "\U000F0599" # mdi-weather-sunny                Group: Sun
+      - "\U000F059B" # mdi-weather-sunset-down          Group: Rain
+
+text_sensor:
+  - platform: template
+    name: "Weather Condition Icon"
+    id: openweathermap_condition_icon
+    lambda: |-
+      if (id(openweathermap_condition).state == "Atmosphere") {
+        return {"\U000F0F30"};
+      }
+      else if (id(openweathermap_condition).state == "Clouds") {
+        return {"\U000F0590"};
+      }
+      else if (id(openweathermap_condition).state == "Drizzle") {
+        return {"\U000F0F33"};
+      }
+      else if (id(openweathermap_condition).state == "Fog") {
+        return {"\U000F0591"};
+      }
+      else if (id(openweathermap_condition).state == "Rain") {
+        return {"\U000F0597"};
+      }
+      else if (id(openweathermap_condition).state == "Snow") {
+        return {"\U000F0598"};
+      }
+      else if (id(openweathermap_condition).state == "Thunderstorm") {
+        return {"\U000F067E"};
+      }
+      else {
+        return {"\U000F0599"};
+
+      }
+    update_interval: 60s
+    internal: true

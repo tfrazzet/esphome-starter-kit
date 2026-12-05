@@ -1,0 +1,7 @@
+esphome:
+  name: boilerplate-esp32-check
+
+packages:
+  board: !include ../../boards/esp32.yaml
+
+logger:

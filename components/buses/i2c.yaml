@@ -1,0 +1,16 @@
+##  I²C Bus Configuration for ESPHome
+##
+## Author: Tommaso Frazzetto <tommaso.frazzetto@gmail.com>
+## Version: 1.0
+##
+## This file configures the I²C bus for ESPHome.
+## The I²C bus is used to communicate with various
+## sensors and devices.
+##
+## See https://esphome.io/components/i2c.html for more details.
+
+i2c:
+  id: ${i2c_bus_id}
+  sda: ${i2c_bus_sda}
+  scl: ${i2c_bus_scl}
+  scan: ${i2c_bus_scan}

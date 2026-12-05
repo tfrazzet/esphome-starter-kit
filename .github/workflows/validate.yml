@@ -1,0 +1,38 @@
+name: Validate ESPHome configurations
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ESPHome
+        run: python -m pip install esphome==2026.10.2
+      - name: Create test-only secrets
+        run: |
+          cat > secrets.yaml <<'EOF'
+          wifi_password: "test-password"
+          wifi_ap_password: "test-password"
+          api_encryption_key: "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE="
+          ota_password: "test-password"
+          openweathermap_api_key: "test-api-key"
+          wifi_ssid: "test-network"
+          wifi_static_ip: "192.168.1.200"
+          network_gateway: "192.168.1.1"
+          network_subnet: "255.255.255.0"
+          network_dns1: "1.1.1.1"
+          network_dns2: "9.9.9.9"
+          latitude: "45.0"
+          longitude: "12.0"
+          EOF
+      - name: Validate configurations
+        run: |
+          esphome config main.yaml
+          esphome config tests/configs/esp32.yaml
+          esphome config tests/configs/esp8266.yaml

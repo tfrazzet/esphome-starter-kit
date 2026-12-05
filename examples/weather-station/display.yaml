@@ -1,0 +1,111 @@
+## Display configuration for the weather-station example
+##
+## Author: Tommaso Frazzetto <tommaso.frazzetto@gmail.com>
+## Version: 1.0
+
+# Define fonts to be used in the display
+font:
+  - file: "gfonts://Roboto@Regular" # Path to the Roboto Regular font
+    id: font_roboto_regular_12 # ID for the font
+    size: 12 # Font size
+
+  - file: "gfonts://Roboto@Medium" # Path to the Roboto Medium font
+    id: font_roboto_medium_12 # ID for the font
+    size: 12 # Font size
+
+  - file: "gfonts://Roboto@Bold" # Path to the Roboto Medium font
+    id: font_roboto_bold_12 # ID for the font
+    size: 12 # Font size
+
+  - file: "gfonts://Roboto@Regular" # Path to the Roboto Regular font
+    id: font_roboto_regular_16 # ID for the font
+    size: 16 # Font size
+
+  - file: "gfonts://Roboto@Medium" # Path to the Roboto Medium font
+    id: font_roboto_medium_16 # ID for the font
+    size: 16 # Font size
+
+  - file: "gfonts://Roboto@Bold" # Path to the Roboto Medium font
+    id: font_roboto_bold_16 # ID for the font
+    size: 16 # Font size
+
+  - file: "gfonts://Roboto@Regular" # Path to the Roboto Regular font
+    id: font_roboto_regular_18 # ID for the font
+    size: 18 # Font size
+
+  - file: "gfonts://Roboto@Medium" # Path to the Roboto Medium font
+    id: font_roboto_medium_18 # ID for the font
+    size: 18 # Font size
+
+  - file: "gfonts://Roboto@Bold" # Path to the Roboto Medium font
+    id: font_roboto_bold_18 # ID for the font
+    size: 18 # Font size
+
+  - file: "gfonts://Roboto@Regular" # Path to the Roboto Regular font
+    id: font_roboto_regular_24 # ID for the font
+    size: 24 # Font size
+
+  - file: "gfonts://Roboto@Medium" # Path to the Roboto Medium font
+    id: font_roboto_medium_24 # ID for the font
+    size: 24 # Font size
+
+  - file: "gfonts://Roboto@Bold" # Path to the Roboto Medium font
+    id: font_roboto_bold_24 # ID for the font
+    size: 24 # Font size
+
+  - file: "gfonts://Roboto@Regular" # Path to the Roboto Regular font
+    id: font_roboto_regular_32 # ID for the font
+    size: 32 # Font size
+
+  - file: "gfonts://Roboto@Medium" # Path to the Roboto Medium font
+    id: font_roboto_medium_32 # ID for the font
+    size: 32 # Font size
+
+  - file: "gfonts://Roboto@Bold" # Path to the Roboto Medium font
+    id: font_roboto_bold_32 # ID for the font
+    size: 32 # Font size
+
+# Configuration for the SSD1306 display
+display:
+  - platform: ssd1306_i2c # Use the SSD1306 I2C platform
+    id: ssd1306 # ID for the display
+    model: "SSD1306 128x64" # Model of the display
+    address: 0x3D # I2C address of the display
+    update_interval: 1s # Update the display every second
+    pages:
+      - id: page1
+        lambda: |-
+          if (id(sntp_time).now().is_valid()) {
+            it.printf(0, 0, id(font_roboto_medium_16), "%s", id(clock_current_date).state.c_str()); // Print the current date on left
+            it.printf(85, 0, id(font_roboto_medium_16), "%s", id(clock_current_time).state.c_str()); //  Print the current time on right
+          }        
+
+          it.printf(20, 20, id(font_roboto_bold_32), "%.1f", id(dht11_temperature).state);
+          it.printf(90, 20, id(font_roboto_bold_18), "°C");
+          it.printf(90, 40, id(font_roboto_bold_16), "%.0f%%", id(dht11_humidity).state);
+
+#      - id: page2
+#        lambda: |-
+#          if (id(sntp_time).now().is_valid()) {
+#            it.printf(0, 0, id(font_roboto_medium_16), "%s", id(clock_current_date).state.c_str()); // Print the current date on left
+#            it.printf(85, 0, id(font_roboto_medium_16), "%s", id(clock_current_time).state.c_str()); //  Print the current time on right
+#            it.printf(5, 20, id(mdi_weather_icons_font_12), "%s", id(openweathermap_condition_icon).state);
+#          }
+
+#      - id: page3
+#        lambda: |-
+#          if (id(sntp_time).now().is_valid()) {
+#            it.printf(0, 0, id(font_roboto_medium_16), "%s", id(clock_current_date).state.c_str()); // Print the current date on left
+#            it.printf(85, 0, id(font_roboto_medium_16), "%s", id(clock_current_time).state.c_str()); //  Print the current time on right
+#          }
+
+#          it.print(5, 26, id(font_roboto_bold_18), "This is page 3!");
+
+#      - id: page4
+#        lambda: |-
+#          if (id(sntp_time).now().is_valid()) {
+#            it.printf(0, 0, id(font_roboto_medium_16), "%s", id(clock_current_date).state.c_str()); // Print the current date on left
+#            it.printf(85, 0, id(font_roboto_medium_16), "%s", id(clock_current_time).state.c_str()); //  Print the current time on right
+#          }
+
+#          it.print(5, 26, id(font_roboto_bold_18), "This is page 4!");

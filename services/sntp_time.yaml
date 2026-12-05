@@ -1,0 +1,17 @@
+## Time Configuration for ESPHome
+##
+## Author: Tommaso Frazzetto <tommaso.frazzetto@gmail.com>
+## Version: 1.0
+##
+## This file configures the time component for ESPHome.
+## The time component is used to synchronize the time with an SNTP server.
+##
+## See https://esphome.io/components/time/#base-time-config for more details.
+
+time:
+  - platform: ${time_platform}
+    id: sntp_time
+    timezone: ${time_timezone}
+    on_time_sync:
+      then:
+        - logger.log: "Synchronized SNTP clock"

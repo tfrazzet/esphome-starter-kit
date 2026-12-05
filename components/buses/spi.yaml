@@ -1,0 +1,17 @@
+## SPI Bus Configuration for ESPHome
+##
+## Author: Tommaso Frazzetto <tommaso.frazzetto@gmail.com>
+## Version: 1.0
+##
+## This file configures the SPI bus for ESPHome.
+## The SPI bus is used to communicate with various
+## sensors and devices.
+##
+## See https://esphome.io/components/spi for more details.
+
+spi:
+  - id: ${spi_bus_id}
+    clk_pin: ${spi_clk_pin}
+    mosi_pin: ${spi_bus_mosi_pin}
+    miso_pin: ${spi_bus_miso_pin}
+    interface: ${spi_interface}

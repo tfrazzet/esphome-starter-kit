@@ -1,0 +1,3 @@
+http_request:
+  useragent: esphome/device
+  verify_ssl: true

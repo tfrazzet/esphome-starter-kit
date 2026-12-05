@@ -1,0 +1,23 @@
+sensor:
+  - platform: dht
+    pin: ${dht11_pin}
+    model: DHT11
+    temperature:
+      name: ${dht11_temperature_name}
+      id: dht11_temperature
+      unit_of_measurement: "°C"
+      icon: "mdi:thermometer"
+      device_class: "temperature"
+      state_class: "measurement"
+      accuracy_decimals: 1
+      filters:
+        - offset: ${dht11_temperature_offset}
+    humidity:
+      name: ${dht11_humidity_name}
+      id: dht11_humidity
+      unit_of_measurement: "%"
+      icon: "mdi:water-percent"
+      device_class: "humidity"
+      state_class: "measurement"
+      accuracy_decimals: 0
+    update_interval: ${dht11_update_interval}

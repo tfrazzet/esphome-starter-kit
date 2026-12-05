@@ -1,0 +1,7 @@
+esphome:
+  name: boilerplate-esp8266-check
+
+packages:
+  board: !include ../../boards/esp8266.yaml
+
+logger:

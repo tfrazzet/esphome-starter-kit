@@ -1,0 +1,22 @@
+<<: !include config.yaml
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  area: ${area}
+
+packages:
+  board: !include ../../boards/esp32.yaml
+  i2c: !include ../../components/buses/i2c.yaml
+  logger: !include ../../services/logger.yaml
+  wifi: !include ../../services/wifi.yaml
+  api: !include ../../services/api.yaml
+  ota: !include ../../services/ota.yaml
+  time: !include ../../services/sntp_time.yaml
+  clock_sensor: !include ../../components/sensors/time.yaml
+  date_sensor: !include ../../components/sensors/date.yaml
+  dht11: !include ../../components/sensors/dht11.yaml
+  openweathermap: !include ../../integrations/openweathermap.yaml
+  display: !include display.yaml
+  weather_icons: !include weather_icons.yaml
+  diagnostics: !include diagnostics.yaml

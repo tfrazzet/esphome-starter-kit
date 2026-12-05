@@ -1,0 +1,53 @@
+## Project-specific substitutions for the weather-station example
+##
+## Author: Tommaso Frazzetto <tommaso.frazzetto@gmail.com>
+## Version: 1.0
+##
+## This section contains substitution variables for ESPHome component.
+##
+## See https://esphome.io/components/esphome for more details.
+
+substitutions:
+  # NODE DATA
+  name: "esphome-thermomether" # This is the name of the node. It should always be unique in your ESPHome network. May only contain lowercase characters, digits and hyphens, and can be at most 24 characters long by default, or 31 characters long if name_add_mac_suffix is false.
+  friendly_name: "Stazione Meteo" # This is the name sent to the frontend. It is used by Home Assistant as the integration name, device name, and is automatically prefixed to entities where necessary.
+  area: "" # This is the area sent to the frontend. It is used by Home Assistant as the area / zone which the node belongs to.
+  
+  # DHT11 SENSOR
+  dht11_temperature_name: "Indoor Temperature"
+  dht11_humidity_name: "Indoor Humidity"
+  dht11_pin: GPIO4
+  dht11_update_interval: 15s
+  dht11_temperature_offset: "-1.7" # Temperature correction in °C applied to the DHT11 reading.
+
+  # I2C BUS
+  i2c_bus_id: weather_i2c
+  i2c_bus_sda: GPIO21
+  i2c_bus_scl: GPIO22
+  i2c_bus_scan: "true"
+
+  # WIFI NETWORK SERVICE
+  network_gateway: !secret network_gateway
+  network_subnet: !secret network_subnet
+  network_dns1: !secret network_dns1
+  network_dns2: !secret network_dns2
+  wifi_ssid: !secret wifi_ssid
+  wifi_static_ip: !secret wifi_static_ip
+  ap_ssid: "${friendly_name} Fallback Hotspot" # The SSID for the fallback hotspot.
+  api_port: "6053" # The port for the API.
+
+  # WEATHER SERVICE
+  openweathermap_api_key: !secret openweathermap_api_key
+  latitude: !secret latitude
+  longitude: !secret longitude
+  units: "metric"
+  language: "it"
+  weather_conditions_update_interval: 30s
+
+  # TIME SERVICE
+  time_platform: sntp
+  time_timezone: Europe/Rome
+  date_update_interval: 5s
+  time_update_interval: 5s
+  date_format: "%d/%m/%y"
+  time_format: "%H:%M"

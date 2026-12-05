@@ -1,0 +1,2 @@
+# Compatibility entry point for the weather-station example.
+<<: !include examples/weather-station/main.yaml

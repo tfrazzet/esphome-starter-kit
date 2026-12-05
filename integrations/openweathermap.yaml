@@ -1,0 +1,76 @@
+packages:
+  http_request: !include ../services/http_request.yaml
+
+interval:
+  - interval: ${weather_conditions_update_interval}
+    then:
+      - if:
+          condition:
+            wifi.connected:
+          then:
+            - http_request.get:
+                url: "https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${openweathermap_api_key}&units=${units}&lang=${language}"
+                capture_response: true
+                on_response:
+                  then:
+                    - lambda: |-
+                        json::parse_json(body, [](JsonObject root) -> bool {
+                          JsonObject main = root["main"].as<JsonObject>();
+                          JsonArray weather = root["weather"].as<JsonArray>();
+                          if (main.isNull() || weather.isNull() || weather.size() == 0) {
+                            ESP_LOGW("weather", "OpenWeatherMap response is missing main data or weather conditions");
+                            return false;
+                          }
+
+                          const char *condition = weather[0]["main"].as<const char *>();
+                          const char *description = weather[0]["description"].as<const char *>();
+                          if (condition == nullptr || description == nullptr) {
+                            ESP_LOGW("weather", "OpenWeatherMap response has empty weather condition fields");
+                            return false;
+                          }
+
+                          id(openweathermap_response).publish_state(root);
+                          id(openweathermap_temperature).publish_state(main["temp"]);
+                          id(openweathermap_feels_like).publish_state(main["feels_like"]);
+                          id(openweathermap_humidity).publish_state(main["humidity"]);
+                          id(openweathermap_condition).publish_state(condition);
+                          id(openweathermap_condition_text).publish_state(description);
+                          return true;
+                        });
+
+sensor:
+  - platform: template
+    id: openweathermap_response
+    internal: true
+
+  - platform: template
+    id: openweathermap_temperature
+    name: "Outdoor Temperature"
+    icon: "mdi:thermometer"
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+
+  - platform: template
+    id: openweathermap_feels_like
+    name: "Feels Like"
+    icon: "mdi:thermometer-check"
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+
+  - platform: template
+    id: openweathermap_humidity
+    name: "Outdoor Humidity"
+    icon: "mdi:water-percent"
+    unit_of_measurement: "%"
+    accuracy_decimals: 1
+
+text_sensor:
+  - platform: template
+    id: openweathermap_condition
+    internal: true
+
+  - platform: template
+    id: openweathermap_condition_text
+    name: "Weather Condition"
+    icon: "mdi:weather-partly-snowy-rainy"
+    update_interval: 60s
