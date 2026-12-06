@@ -1,0 +1,15 @@
+sensor:
+  - platform: adc
+    pin: ${mq135_pin}
+    name: ${mq135_voltage_name}
+    id: mq135_analog_voltage
+    attenuation: 12db
+    update_interval: ${mq135_update_interval}
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - sliding_window_moving_average:
+          window_size: 5
+          send_every: 1

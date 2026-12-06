@@ -39,6 +39,45 @@ configuration.
 Never commit `secrets.yaml`. If a real API key has already been published, revoke
 it with its provider and create a replacement.
 
+## Notes on MQ-135 air-quality module
+
+The weather-station example includes an MQ-135 analog gas-sensor module on
+ESP32 GPIO34 (ADC1). It publishes the voltage at the ESP32 ADC input; it does
+not convert that signal into gas concentrations or ppm. The MQ-135 responds to
+multiple gases and is cross-sensitive, so it cannot identify CO₂ selectively or
+provide a reliable CO₂ measurement. Treat its reading as a qualitative,
+uncalibrated air-quality signal, not as a safety alarm.
+
+The complete example wiring reference is in
+[`examples/weather-station/wiring.kicad_sch`](examples/weather-station/wiring.kicad_sch).
+It includes the intended OLED connections for reference; leave the faulty
+display disconnected until it is replaced.
+
+An MQ sensor detects gases, not suspended particles. It cannot measure PM1,
+PM2.5, or PM10; use a dedicated optical particulate sensor such as a PMS5003
+or SDS011 for those measurements.
+
+#### Wiring for a common 5 V MQ-135 breakout
+
+| MQ-135 module | Connection |
+| --- | --- |
+| VCC | Regulated 5 V supply |
+| GND | ESP32 GND and 5 V supply GND (common ground) |
+| AO | Through a 10 kΩ resistor to GPIO34 |
+| DO | Leave unconnected |
+
+Also connect a 15 kΩ resistor from GPIO34 to GND. This divider scales a 0–5 V
+analog output to at most 3 V at the ESP32 input. **Never connect a 5 V analog
+output directly to an ESP32 GPIO.** Power the MQ-135 heater from a suitable 5 V
+supply, not an ESP32 GPIO or 3.3 V pin, and verify your module's AO voltage and
+the board's ADC input limit before powering it. GPIO34 is input-only and is an
+ADC1 pin, so it can be used while Wi-Fi is active.
+
+MQ sensors need warm-up and calibration. Allow the initial burn-in specified by
+the sensor documentation and recalibrate for the particular module and
+environment. For meaningful CO₂ readings, use a calibrated NDIR sensor; do not
+rely on an MQ-135 for health or life-safety decisions.
+
 ## Package conventions
 
 - `boards/` contains target board/framework declarations, not application logic.

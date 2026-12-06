@@ -16,6 +16,7 @@ packages:
   clock_sensor: !include ../../components/sensors/time.yaml
   date_sensor: !include ../../components/sensors/date.yaml
   dht11: !include ../../components/sensors/dht11.yaml
+  mq135: !include ../../components/sensors/mq135.yaml
   openweathermap: !include ../../integrations/openweathermap.yaml
   display: !include display.yaml
   weather_icons: !include weather_icons.yaml

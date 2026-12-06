@@ -7,6 +7,7 @@
 | `components/buses/i2c.yaml` | `i2c_bus_id`, `i2c_bus_sda`, `i2c_bus_scl`, `i2c_bus_scan` | Configures one I²C bus using caller-supplied pins |
 | `components/buses/spi.yaml` | `spi_bus_id`, `spi_clk_pin`, `spi_bus_mosi_pin`, `spi_bus_miso_pin`, `spi_interface` | Configures one SPI bus using caller-supplied pins |
 | `components/sensors/dht11.yaml` | `dht11_pin`, `dht11_update_interval`, `dht11_temperature_offset`, `dht11_temperature_name`, `dht11_humidity_name` | Exports `dht11_temperature` and `dht11_humidity` |
+| `components/sensors/mq135.yaml` | `mq135_pin`, `mq135_update_interval`, `mq135_voltage_name` | Exports `mq135_analog_voltage` (ADC input voltage only; no gas concentration calculation) |
 | `components/sensors/time.yaml` | `time_update_interval`, `time_format`; requires `sntp_time` | Exports `clock_current_time` |
 | `components/sensors/date.yaml` | `date_update_interval`, `date_format`; requires `sntp_time` | Exports `clock_current_date` |
 | `services/wifi.yaml` | `wifi_ssid`, `wifi_static_ip`, `network_gateway`, `network_subnet`, `network_dns1`, `network_dns2`, `ap_ssid`; secrets `wifi_password`, `wifi_ap_password` | Wi-Fi, fallback AP, captive portal; exports `wifi_connection` |

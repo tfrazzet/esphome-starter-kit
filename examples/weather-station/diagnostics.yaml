@@ -12,6 +12,11 @@ interval:
           format: "Temp: %.1f, Hum: %.1f%%"
           args: [id(dht11_temperature).state, id(dht11_humidity).state]
       - logger.log:
+          tag: "MQ135"
+          level: INFO
+          format: "Analog input: %.2f V"
+          args: [id(mq135_analog_voltage).state]
+      - logger.log:
           tag: "Weather"
           level: INFO # Set the log level to INFO
           format: "External Temperature: %.2f°C, Perceived Temperature: %.2f°C, External Humidity: %.0f%%, Condition: %s" # Log message format

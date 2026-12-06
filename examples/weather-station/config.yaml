@@ -20,6 +20,11 @@ substitutions:
   dht11_update_interval: 15s
   dht11_temperature_offset: "-1.7" # Temperature correction in °C applied to the DHT11 reading.
 
+  # MQ-135 GAS SENSOR (ESP32 ADC1 input)
+  mq135_voltage_name: "MQ-135 Analog Input Voltage"
+  mq135_pin: GPIO34
+  mq135_update_interval: 10s
+
   # I2C BUS
   i2c_bus_id: weather_i2c
   i2c_bus_sda: GPIO21
